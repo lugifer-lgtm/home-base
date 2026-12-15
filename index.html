@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Base</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0e14'/><circle cx='50' cy='50' r='22' fill='none' stroke='%237dd3fc' stroke-width='8'/></svg>">
+</head>
+<body>
+  <main class="container">
+    <header class="top-bar">
+      <span id="clock">00:00</span>
+      <button id="open-launcher" type="button">Search <kbd>Ctrl+K</kbd></button>
+    </header>
+
+    <section aria-label="Links">
+      <h2>Links</h2>
+      <div id="links-grid" class="links-row"></div>
+    </section>
+
+    <div class="bento-grid">
+      <section class="widget" aria-label="Deal Radar">
+        <h2>Deal Radar</h2>
+        <ul id="deals-list" class="widget-list"></ul>
+      </section>
+
+      <section class="widget" aria-label="Stocks">
+        <h2>Stocks</h2>
+        <ul id="stocks-list" class="widget-list"><li class="muted">Next step...</li></ul>
+      </section>
+
+      <section class="widget" aria-label="GitHub Trending">
+        <h2>GitHub <span class="sub">repos (Trending)</span></h2>
+        <ul id="github-list" class="widget-list"><li class="muted">Next step...</li></ul>
+      </section>
+
+      <section class="widget" aria-label="College Mails">
+        <h2>College Mails</h2>
+        <ul id="mails-list" class="widget-list"><li class="muted">Next step...</li></ul>
+      </section>
+
+      <section class="widget span-2" aria-label="News">
+        <h2>News</h2>
+        <ul id="news-list" class="widget-list"><li class="muted">Next step...</li></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="launcher-modal">
+    <input id="launcher-input" type="text" placeholder="Type a command or search..." autocomplete="off" />
+    <ul id="launcher-results"></ul>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
