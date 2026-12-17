@@ -1,33 +1,49 @@
-const MAILS_URL = 'https://script.google.com/macros/s/AKfycbw2JgMUXLCn5RiVmMcHZPlkPetP3rO9mbdMvNiP1rrRkf6rPtLSWeD7a85we5TLGlGv/exec';
+import { isCampusConfigured, loadCampus } from './campus.js';
+import { escapeHtml } from './dom.js';
 
+/**
+ * Render college mails widget using the shared campus stale-while-revalidate cache.
+ */
 export async function renderMails() {
   const list = document.getElementById('mails-list');
-  if (!MAILS_URL.startsWith('http')) {
-    list.innerHTML = `<li class="muted">Add your Apps Script URL in js/mails.js</li>`;
+  if (!list) return;
+
+  if (!isCampusConfigured()) {
+    list.innerHTML = `<li class="muted">Add your Apps Script URL in js/campus.js</li>`;
     return;
   }
 
-  list.innerHTML = `<li class="muted">Loading college mails...</li>`;
+  let rendered = false;
+  const loadPromise = loadCampus(({ mails }) => {
+    rendered = true;
+    renderMailsList(list, mails);
+  });
+
+  if (!rendered) {
+    list.innerHTML = `<li class="muted">Loading college mails...</li>`;
+  }
 
   try {
-    const res = await fetch(MAILS_URL);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const mails = await res.json();
+    await loadPromise;
+  } catch (err) {
+    if (!rendered) {
+      list.innerHTML = `<li class="muted">Failed to load (${escapeHtml(err.message)})</li>`;
+    }
+  }
+}
 
-    list.innerHTML = mails
-      .map(
-        (m) => `
+function renderMailsList(list, mails) {
+  list.innerHTML = mails
+    .map(
+      (m) => `
         <li>
           <a class="widget-row" href="${m.url}" target="_blank" rel="noopener">
             <span class="row-title" style="${m.unread ? 'font-weight:600;color:#fff' : ''}">${escapeHtml(m.subject)}</span>
             <span class="row-meta">${escapeHtml(m.from)} • ${timeAgo(m.date)}</span>
           </a>
         </li>`
-      )
-      .join('');
-  } catch (err) {
-    list.innerHTML = `<li class="muted">Failed to load (${err.message})</li>`;
-  }
+    )
+    .join('');
 }
 
 function timeAgo(ms) {
@@ -35,10 +51,4 @@ function timeAgo(ms) {
   if (mins < 60) return `${mins}m`;
   const hrs = Math.floor(mins / 60);
   return hrs < 24 ? `${hrs}h` : `${Math.floor(hrs / 24)}d`;
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
 }

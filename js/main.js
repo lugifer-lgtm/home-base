@@ -1,5 +1,8 @@
 import { CONFIG } from './config.js';
+import { clearAppCache } from './cache.js';
 import { initLauncher } from './launcher.js';
+import { initScratchpad } from './scratchpad.js';
+import { initAmbient, refreshAmbient } from './ambient.js';
 import { renderDeals } from './deals.js';
 import { renderGithub } from './github.js';
 import { renderNews } from './news.js';
@@ -36,12 +39,25 @@ function refreshWidgets() {
   renderNews();
   renderStocks();
   renderMails();
+  refreshAmbient();
 }
+
+window.clearAppCache = clearAppCache;
+
+document.addEventListener('keydown', (e) => {
+  if (e.altKey && e.shiftKey && (e.key?.toLowerCase() === 'r' || e.code === 'KeyR')) {
+    e.preventDefault();
+    clearAppCache();
+    refreshWidgets();
+  }
+});
 
 updateClock();
 setInterval(updateClock, 1000);
 renderLinks();
 initLauncher();
+initScratchpad();
+initAmbient();
 refreshWidgets();
 
 // Silent 5-minute background refresh when tab is active

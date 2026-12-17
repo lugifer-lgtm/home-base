@@ -16,4 +16,8 @@ export const CONFIG = {
     { name: 'Moodle', url: 'https://YOUR_MOODLE_URL_HERE', icon: ICONS.moodle },
     { name: 'Campus ERP', url: 'https://YOUR_CAMPUS_ERP_URL_HERE', icon: ICONS.erp },
   ],
+  weather: { lat: 10.85, lon: 79.83, label: 'Karaikal' },
+  deadlines: [
+    { label: 'End Sem', date: '2026-12-28' },
+  ],
 };

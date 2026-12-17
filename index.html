@@ -11,6 +11,18 @@
   <main class="container">
     <header class="top-bar">
       <span id="clock">00:00</span>
+      <div id="ambient-strip" aria-label="Ambient status">
+        <a id="next-event-pill" class="ambient-pill" href="https://calendar.google.com" target="_blank" rel="noopener">Schedule clear</a>
+        <button id="weather-pill" class="ambient-pill" type="button">Weather...</button>
+        <button id="deadline-pill" class="ambient-pill" type="button" title="Manage reminders"></button>
+        <button id="open-scratchpad" class="ambient-pill" type="button" title="Scratchpad (Ctrl + .)" aria-label="Open Scratchpad (Ctrl + .)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span>Notes</span>
+        </button>
+      </div>
       <button id="open-launcher" type="button">Search <kbd>Ctrl+K</kbd></button>
     </header>
 
@@ -50,6 +62,47 @@
   <dialog id="launcher-modal">
     <input id="launcher-input" type="text" placeholder="Type a command or search..." autocomplete="off" />
     <ul id="launcher-results"></ul>
+  </dialog>
+
+  <dialog id="scratchpad-modal" class="glass-modal" aria-labelledby="scratchpad-title">
+    <div class="scratchpad-header">
+      <div class="scratchpad-title-group">
+        <span id="scratchpad-title">Scratchpad</span>
+        <span id="scratchpad-status" class="scratchpad-status" aria-live="polite">Saved</span>
+      </div>
+      <div class="scratchpad-actions">
+        <button id="scratchpad-copy" class="scratchpad-btn" type="button">Copy</button>
+        <button id="scratchpad-clear" class="scratchpad-btn" type="button">Clear</button>
+        <button id="scratchpad-close" class="scratchpad-btn scratchpad-close" type="button" title="Close (Esc)" aria-label="Close Scratchpad">
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+    </div>
+    <textarea
+      id="scratchpad-input"
+      placeholder="Jot down quick notes, commands, or links..."
+      spellcheck="false"
+      aria-label="Scratchpad notes"
+    ></textarea>
+  </dialog>
+
+  <dialog id="deadlines-modal" class="glass-modal" aria-labelledby="deadlines-title">
+    <div class="scratchpad-header">
+      <div class="scratchpad-title-group">
+        <span id="deadlines-title">Reminders</span>
+      </div>
+      <div class="scratchpad-actions">
+        <button id="deadlines-close" class="scratchpad-btn scratchpad-close" type="button" title="Close (Esc)" aria-label="Close Reminders">
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+    </div>
+    <form id="deadlines-form" class="deadlines-form">
+      <input id="deadline-label-input" type="text" placeholder="Reminder title..." autocomplete="off" required aria-label="Reminder title" />
+      <input id="deadline-date-input" type="date" required aria-label="Reminder date" />
+      <button id="deadline-add-btn" class="scratchpad-btn deadline-add-btn" type="submit">Add</button>
+    </form>
+    <ul id="deadlines-list" class="deadlines-list"></ul>
   </dialog>
 
   <script type="module" src="js/main.js"></script>

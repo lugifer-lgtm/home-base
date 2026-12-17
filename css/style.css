@@ -6,7 +6,7 @@
   --border: rgba(255, 255, 255, 0.14);
   --text: #f3f5f8;
   --muted: rgba(243, 245, 248, 0.5);
-  --accent: #b8ea17;
+  --accent: #bdea08;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,9 +20,70 @@ body {
 }
 
 .container { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.75rem; }
-.top-bar { display: flex; justify-content: space-between; align-items: center; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; }
 
-#clock { font-size: 2.2rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+#clock { font-size: 2.2rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; flex-shrink: 0; }
+
+#ambient-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ambient-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-family: inherit;
+  line-height: 1.25;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+a.ambient-pill, button.ambient-pill { cursor: pointer; }
+
+.ambient-pill:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.ambient-pill.is-alert {
+  color: var(--accent);
+  border-color: rgba(184, 234, 23, 0.45);
+  background: rgba(184, 234, 23, 0.08);
+}
+
+.ambient-pill.is-alert:hover {
+  background: rgba(184, 234, 23, 0.14);
+  border-color: rgba(184, 234, 23, 0.65);
+}
+
+#deadline-pill.is-empty {
+  color: var(--muted);
+}
+
+#open-scratchpad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#open-scratchpad svg {
+  opacity: 0.8;
+  flex-shrink: 0;
+}
 
 #open-launcher, .card, .widget {
   background: var(--glass);
@@ -41,6 +102,7 @@ body {
   align-items: center;
   gap: 1.25rem;
   font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
 kbd {
@@ -113,4 +175,295 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); }
 #launcher-results li { padding: 0.65rem 0.9rem; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; }
 #launcher-results li.active { background: rgba(255, 255, 255, 0.15); color: var(--accent); }
 
-@media (max-width: 640px) { .bento-grid { grid-template-columns: 1fr; } }
+/* Liquid Glass Modals */
+.glass-modal {
+  padding: 0;
+  overflow: hidden;
+  background: rgba(18, 21, 28, 0.82);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--rim);
+}
+
+.glass-modal[open] {
+  animation: modal-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#scratchpad-modal {
+  width: min(640px, 92vw);
+}
+
+#deadlines-modal {
+  width: min(480px, 92vw);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.scratchpad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.scratchpad-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#scratchpad-title,
+#deadlines-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.scratchpad-status {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.scratchpad-status.is-saving {
+  color: var(--accent);
+  border-color: rgba(184, 234, 23, 0.35);
+}
+
+.scratchpad-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.scratchpad-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.scratchpad-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.scratchpad-btn.is-copied {
+  color: var(--accent);
+  border-color: rgba(184, 234, 23, 0.45);
+}
+
+.scratchpad-close {
+  background: transparent;
+  border-color: transparent;
+  padding: 0.1rem 0.2rem;
+}
+
+.scratchpad-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+#scratchpad-input {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  max-height: 60vh;
+  resize: vertical;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 1rem 1.15rem;
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+#scratchpad-input::placeholder {
+  color: var(--muted);
+}
+
+/* Reminders Modal */
+.deadlines-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+#deadline-label-input,
+#deadline-date-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.45rem 0.65rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#deadline-label-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#deadline-label-input::placeholder {
+  color: var(--muted);
+}
+
+#deadline-date-input {
+  flex: 0 0 auto;
+  color-scheme: dark;
+}
+
+#deadline-label-input:focus,
+#deadline-date-input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.deadline-add-btn {
+  flex-shrink: 0;
+  padding: 0.45rem 0.85rem;
+  font-weight: 500;
+}
+
+.deadlines-list {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0.55rem 0.75rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.deadline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.deadline-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.deadline-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.deadline-item-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deadline-item-date {
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+
+.deadline-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.deadline-badge {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.deadline-badge.is-alert {
+  color: var(--accent);
+  border-color: rgba(184, 234, 23, 0.45);
+  background: rgba(184, 234, 23, 0.08);
+}
+
+.deadline-badge.is-past {
+  color: var(--muted);
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.deadline-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.deadline-delete-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text);
+}
+
+.deadlines-empty {
+  text-align: center;
+  padding: 1.25rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  #ambient-strip { order: 3; flex-basis: 100%; }
+  .deadlines-form { flex-wrap: wrap; }
+}
