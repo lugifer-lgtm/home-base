@@ -3,6 +3,8 @@ import { clearAppCache } from './cache.js';
 import { initLauncher } from './launcher.js';
 import { initScratchpad } from './scratchpad.js';
 import { initAmbient, refreshAmbient } from './ambient.js';
+import { initDropBin } from './dropbin.js';
+import { initStatusDots, checkTileStatuses } from './status.js';
 import { renderDeals } from './deals.js';
 import { renderGithub } from './github.js';
 import { renderNews } from './news.js';
@@ -40,6 +42,7 @@ function refreshWidgets() {
   renderStocks();
   renderMails();
   refreshAmbient();
+  checkTileStatuses();
 }
 
 window.clearAppCache = clearAppCache;
@@ -52,13 +55,26 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Ignore registration failures in unsupported contexts
+    });
+  });
+}
+
 updateClock();
 setInterval(updateClock, 1000);
 renderLinks();
 initLauncher();
 initScratchpad();
 initAmbient();
+initDropBin();
+initStatusDots();
 refreshWidgets();
+registerServiceWorker();
 
 // Silent 5-minute background refresh when tab is active
 setInterval(() => {

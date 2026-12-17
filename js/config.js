@@ -13,8 +13,8 @@ export const CONFIG = {
     { name: 'Deal Radar', url: 'https://www.reddit.com/r/FreeGameFindings/', icon: ICONS.deals },
     { name: 'Gmail', url: 'https://mail.google.com', icon: ICONS.gmail },
     { name: 'YouTube', url: 'https://youtube.com', icon: ICONS.youtube },
-    { name: 'Moodle', url: 'https://YOUR_MOODLE_URL_HERE', icon: ICONS.moodle },
-    { name: 'Campus ERP', url: 'https://YOUR_CAMPUS_ERP_URL_HERE', icon: ICONS.erp },
+    { name: 'Moodle', url: 'https://learn.azimpremjiuniversity.edu.in/login/index.php', icon: ICONS.moodle },
+    { name: 'Campus ERP', url: 'https://pserp.azimpremjifoundation.org:8073/psc/CAMPUS_7/EMPLOYEE/SA/c/SSR_STUDENT_FL.SSR_MD_SP_FL.GBL?Action=U&MD=Y&GMenu=SSR_STUDENT_FL&GComp=SSR_START_PAGE_FL&GPage=SSR_START_PAGE_FL&scname=CS_SSR_MANAGE_CLASSES_NAV&', icon: ICONS.erp },
   ],
   weather: { lat: 10.85, lon: 79.83, label: 'Karaikal' },
   deadlines: [
